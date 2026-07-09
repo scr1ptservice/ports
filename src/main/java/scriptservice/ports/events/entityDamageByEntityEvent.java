@@ -146,13 +146,11 @@ public class entityDamageByEntityEvent extends eventManager {
                     actionColor = ChatColor.GOLD;
                 }
 
-                ActionBarUtil.sendActionBarMessage(player, ((ChatColor.DARK_GRAY + "DMG: ") + actionColor + actionText), 1, plugin);
+                ActionBarUtil.sendActionBarMessage(player, ((ChatColor.DARK_GRAY + "DMG: ") + (actionColor + actionText)), 1, plugin);
 
                 // spawn hit particle
                 if (target != null) {
-                    boolean isTargetGrounded = target.isOnGround();
-
-                    if (isTargetGrounded) {
+                    if (target.isOnGround()) {
                         EnumParticle particle = EnumParticle.CRIT;
 
                         // normal particles
@@ -166,9 +164,7 @@ public class entityDamageByEntityEvent extends eventManager {
 
                 // play hit sounds -> /playsound minecraft:ports.mace.<sound> femboyservice
                 if (target != null) {
-                    boolean isTargetGrounded = target.isOnGround();
-
-                    if (isTargetGrounded) {
+                    if (target.isOnGround()) {
                         if (isBigGroundHit) {
                             playerUtils.playSound(player, ("minecraft:ports.mace.biggroundhit"), 1f, 1f);
                             if (isTargetPlayer) {playerUtils.playSound((Player) target, ("minecraft:ports.mace.biggroundhit"), 1f, 1f);}

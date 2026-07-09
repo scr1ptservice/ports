@@ -53,38 +53,53 @@ public class maceCommand extends commandManager {
         if (strings.length == 0) {
             player.sendMessage(new String[]{
                     maceUtils.getInfoPrefix()+"Sous-Commandes "+ChatColor.DARK_GRAY+"(/"+ChatColor.GRAY+"mace ..."+ChatColor.DARK_GRAY+")",
-                    stringUtils.formatGreaterArrow(ChatColor.DARK_GRAY, ChatColor.GOLD, "give")
+                    stringUtils.formatGreaterArrow(ChatColor.DARK_GRAY, ChatColor.GOLD, "give"),
+                    stringUtils.formatGreaterArrow(ChatColor.DARK_GRAY, ChatColor.GOLD, "help")
             });
         } else if (strings.length == 1) {
-            maceUtils.giveItem(player, 1, 0);
-            player.sendMessage(maceUtils.getInfoPrefix()+("Given " + maceUtils.getItemName()) + (ChatColor.AQUA + " 0 ") + ("to " + ChatColor.AQUA + player.getDisplayName()) + (ChatColor.WHITE + "."));
+            final String subCommand = strings[0];
+
+            if (subCommand.equalsIgnoreCase("give")) {
+                maceUtils.giveItem(player, 1, 0);
+                player.sendMessage(maceUtils.getInfoPrefix()+("Given " + maceUtils.getItemName()) + (ChatColor.AQUA + " 0 ") + ("to " + ChatColor.AQUA + player.getDisplayName()) + (ChatColor.WHITE + "."));
+            } else if (subCommand.equalsIgnoreCase("help")) {
+                return onCommand(commandSender, command, s, new String[]{});
+            } else {
+                commandSender.sendMessage(maceUtils.getErrorPrefix() + "Commande non reconnue ; faites /mace help pour savoir les commandes utilisables.");
+                return true;
+            }
         } else {
-            if (strings.length > 3) {
-                player.sendMessage(maceUtils.getErrorPrefix() + "Usage: /mace give <player> <OPTIONAL windburstLevel>");
-                return true;
-            }
-
-            // get target
-            Player target = Bukkit.getPlayer(strings[1]);
-            if (target == null) {
-                player.sendMessage(maceUtils.getErrorPrefix() + "Player " + ChatColor.AQUA+strings[1]+ChatColor.RED + " not found.");
-                return true;
-            }
-
-            // get windburst level
-            int windburstLevel = 0;
-            if (strings.length == 3) {
-                try {
-                    windburstLevel = Integer.parseInt(strings[2]);
-                } catch (Exception ignored) {
-                    commandSender.sendMessage(maceUtils.getErrorPrefix() + (ChatColor.AQUA + strings[2]) + (ChatColor.RED + " is not a valid number."));
+            if (strings[0].equalsIgnoreCase("give")) {
+                if (strings.length > 3) {
+                    player.sendMessage(maceUtils.getErrorPrefix() + "Usage: /mace give <player> <OPTIONAL windburstLevel>");
                     return true;
                 }
-            }
 
-            // give item
-            maceUtils.giveItem(target, 1, windburstLevel);
-            player.sendMessage(maceUtils.getInfoPrefix() + ("Given " + maceUtils.getItemName()) + (ChatColor.YELLOW + " " + windburstLevel + " ") + (ChatColor.WHITE + "to " + ChatColor.AQUA + player.getDisplayName()) + (ChatColor.WHITE + "."));
+                // get target
+                Player target = Bukkit.getPlayer(strings[1]);
+                if (target == null) {
+                    player.sendMessage(maceUtils.getErrorPrefix() + "Player " + ChatColor.AQUA+strings[1]+ChatColor.RED + " not found.");
+                    return true;
+                }
+
+                // get windburst level
+                int windburstLevel = 0;
+                if (strings.length == 3) {
+                    try {
+                        windburstLevel = Integer.parseInt(strings[2]);
+                    } catch (Exception ignored) {
+                        commandSender.sendMessage(maceUtils.getErrorPrefix() + (ChatColor.AQUA + strings[2]) + (ChatColor.RED + " is not a valid number."));
+                        return true;
+                    }
+                }
+
+                // give item
+                maceUtils.giveItem(target, 1, windburstLevel);
+                player.sendMessage(maceUtils.getInfoPrefix() + ("Given " + maceUtils.getItemName()) + (ChatColor.YELLOW + " " + windburstLevel + " ") + (ChatColor.WHITE + "to " + ChatColor.AQUA + player.getDisplayName()) + (ChatColor.WHITE + "."));
+            } else {
+                commandSender.sendMessage(maceUtils.getErrorPrefix() + "Commande non reconnue ; faites /mace help pour savoir les commandes utilisables.");
+                return true;
+            }
         }
 
         return true;

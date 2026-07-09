@@ -55,44 +55,59 @@ public class windchargeCommand extends commandManager {
             player.sendMessage(new String[]{
                     windchargeUtils.getInfoPrefix() + ("Sous-Commandes "+ChatColor.DARK_GRAY+"(/") + (ChatColor.GRAY+"windcharge ...") + (ChatColor.DARK_GRAY+")"),
                     stringUtils.formatGreaterArrow(ChatColor.DARK_GRAY, ChatColor.GOLD, "give"),
+                    stringUtils.formatGreaterArrow(ChatColor.DARK_GRAY, ChatColor.GOLD, "help")
             });
+            return true;
         } else if (strings.length == 1) {
-            windchargeUtils.giveItem(player, 16);
+            final String subCommand = strings[0];
+
+            if (subCommand.equalsIgnoreCase("give")) {
+                windchargeUtils.giveItem(player, 16);
+                return true;
+            } else if (subCommand.equalsIgnoreCase("help")) {
+                return onCommand(commandSender, command, s, new String[]{});
+            } else {
+                commandSender.sendMessage(windchargeUtils.getErrorPrefix() + "Commande non reconnue ; faites /windcharge help pour savoir les commandes utilisables.");
+                return true;
+            }
+
         } else {
-            if (strings.length > 3) {
-                commandSender.sendMessage(windchargeUtils.getErrorPrefix() + "Usage: /windcharge give <pseudo> <OPTIONAL number>");
-                return true;
-            }
-
-            // get target
-            Player target = Bukkit.getPlayer(strings[1]);
-            if (target == null) {
-                commandSender.sendMessage(windchargeUtils.getErrorPrefix() + "Player " + ChatColor.AQUA + strings[1] + ChatColor.RED + " not found.");
-                return true;
-            }
-
-            // get given ammount
-            int givenAmmount = 1;
-            if (strings.length == 3) {
-                try {
-                    givenAmmount = Integer.parseInt(strings[2]);
-                    givenAmmount = Math.min(givenAmmount, 16);
-                    if (givenAmmount < 0) {
-                        givenAmmount = 0;
-                    }
-                } catch (Exception ignored) {
-                    // not integer
-                    commandSender.sendMessage(windchargeUtils.getErrorPrefix() + (ChatColor.AQUA + strings[2]) + (ChatColor.RED + " is not a valid number."));
+            if (strings[0].equalsIgnoreCase("give")) {
+                if (strings.length > 3) {
+                    commandSender.sendMessage(windchargeUtils.getErrorPrefix() + "Usage: /windcharge give <pseudo> <OPTIONAL number>");
                     return true;
                 }
-            }
 
-            // give it
-            if (givenAmmount != 0) {
-                windchargeUtils.giveItem(target, givenAmmount);
-                player.sendMessage(windchargeUtils.getInfoPrefix() + ("Given " + windchargeUtils.getItemName()) + (ChatColor.YELLOW + " " + givenAmmount + " ") + (ChatColor.WHITE + "to " + ChatColor.AQUA + player.getDisplayName()) + (ChatColor.WHITE + "."));
-            } else {
-                commandSender.sendMessage(windchargeUtils.getErrorPrefix() + "Ammount cannot be a " + (ChatColor.AQUA + "negative ") + (ChatColor.RED + "number."));
+                // get target
+                Player target = Bukkit.getPlayer(strings[1]);
+                if (target == null) {
+                    commandSender.sendMessage(windchargeUtils.getErrorPrefix() + "Player " + ChatColor.AQUA + strings[1] + ChatColor.RED + " not found.");
+                    return true;
+                }
+
+                // get given ammount
+                int givenAmmount = 1;
+                if (strings.length == 3) {
+                    try {
+                        givenAmmount = Integer.parseInt(strings[2]);
+                        givenAmmount = Math.min(givenAmmount, 16);
+                        if (givenAmmount < 0) {
+                            givenAmmount = 0;
+                        }
+                    } catch (Exception ignored) {
+                        // not integer
+                        commandSender.sendMessage(windchargeUtils.getErrorPrefix() + (ChatColor.AQUA + strings[2]) + (ChatColor.RED + " is not a valid number."));
+                        return true;
+                    }
+                }
+
+                // give it
+                if (givenAmmount != 0) {
+                    windchargeUtils.giveItem(target, givenAmmount);
+                    player.sendMessage(windchargeUtils.getInfoPrefix() + ("Given " + windchargeUtils.getItemName()) + (ChatColor.YELLOW + " " + givenAmmount + " ") + (ChatColor.WHITE + "to " + ChatColor.AQUA + player.getDisplayName()) + (ChatColor.WHITE + "."));
+                } else {
+                    commandSender.sendMessage(windchargeUtils.getErrorPrefix() + "Ammount cannot be a " + (ChatColor.AQUA + "negative ") + (ChatColor.RED + "number."));
+                }
             }
         }
 

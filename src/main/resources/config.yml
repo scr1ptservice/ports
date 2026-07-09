@@ -10,7 +10,7 @@ mace:
 
 windcharge:
   radius: 5.0
-  power: 1.5
+  power: 1
   reduceX: 0.8
   reduceZ: 0.8
   activateFallDamageAfterSeconds: 4
